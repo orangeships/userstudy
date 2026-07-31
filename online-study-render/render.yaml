@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: campus-design-study
+    runtime: docker
+    region: singapore
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    maxShutdownDelaySeconds: 300
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: PLAYWRIGHT_CHANNEL
+        value: bundled
+      - key: STUDY_LLM_API_KEY
+        sync: false
+      - key: STUDY_LLM_MODEL
+        value: MiniMax-M3
+      - key: STUDY_LLM_PROTOCOL
+        value: openai
+      - key: STUDY_LLM_BASE_URL
+        value: https://api.minimaxi.com/v1
+    disk:
+      name: study-data
+      mountPath: /var/data
+      sizeGB: 5
